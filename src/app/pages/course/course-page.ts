@@ -26,6 +26,7 @@ export class CoursePage {
   );
 
   readonly course = computed(() => findCourse(this.courseId()));
+  readonly category = computed(() => this.course()?.category);
   readonly materialViews = computed(() => {
     const course = this.course();
     if (!course) {
@@ -55,12 +56,12 @@ export class CoursePage {
   readonly examLabel = computed(() => {
     const exam = this.exam();
     if (exam?.submittedAt) {
-      return this.preferences.text('Lihat hasil ujian', 'View exam result');
+      return this.preferences.text('Lihat hasil try out', 'View try out result');
     }
     if (exam?.startedAt) {
-      return this.preferences.text('Lanjutkan ujian', 'Continue exam');
+      return this.preferences.text('Lanjutkan try out', 'Continue try out');
     }
-    return this.preferences.text('Mulai ujian', 'Start exam');
+    return this.preferences.text('Mulai try out', 'Start try out');
   });
 
   t(copy: Copy): string {

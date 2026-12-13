@@ -3,10 +3,10 @@
     (error)="hideBrokenImage($event)" />
   <span class="banner-overlay" aria-hidden="true"></span>
   <div class="banner-content">
-    <p class="eyebrow">{{ preferences.text('Akademu · Latihan ujian terarah', 'Akademu · Focused exam practice') }}</p>
+    <p class="eyebrow">{{ preferences.text('Omahsinau · Latihan ujian terarah', 'Omahsinau · Focused exam practice') }}</p>
     <h1 id="banner-title">{{ preferences.text('Belajar terarah, ujian lebih siap.', 'Focused learning, exam ready.') }}</h1>
     <p>
-      {{ preferences.text('Ikuti materi secara berurutan, kerjakan tes pemahaman 10 soal di setiap materi, lalu buka ujian akhir setelah semuanya selesai.', 'Follow the materials in order, take a 10-question comprehension test in each one, then unlock the final exam once everything is complete.') }}
+      {{ preferences.text('Pilih kategori, buka paket latihan, lalu pelajari materi dan pembahasan sebelum mengerjakan try out.', 'Choose a category, open a practice package, then study the materials and explanations before taking the try out.') }}
     </p>
     <a class="btn banner-cta" href="#kategori">
       {{ preferences.text('Pilih kategori belajar', 'Choose a learning category') }}
@@ -20,26 +20,26 @@
     <p class="eyebrow">{{ preferences.text('Kategori belajar', 'Learning categories') }}</p>
     <h2 id="catalog-title">{{ preferences.text('Mau belajar apa hari ini?', 'What do you want to study today?') }}</h2>
     <p class="muted">
-      {{ preferences.text('Pilih satu kategori. Materi terbuka bertahap, jadi kamu tidak bisa melompat sebelum menyelesaikan materi sebelumnya.', 'Pick a category. Materials unlock in order, so you cannot skip ahead before finishing the previous one.') }}
+      {{ preferences.text('Setiap kategori berisi beberapa paket. Di dalam paket ada materi dan pembahasan serta try out soal.', 'Each category contains several packages. Inside a package you will find materials and explanations plus a question try out.') }}
     </p>
   </header>
 
   <ul class="subject-grid">
-    @for (course of courses; track course.id) {
+    @for (category of categories; track category.id) {
       <li>
-        <article class="card subject-card" [attr.aria-labelledby]="'course-' + course.id">
+        <article class="card subject-card" [attr.aria-labelledby]="'category-' + category.id">
           <div class="course-media">
-            <app-icon class="media-icon" [name]="course.icon" />
-            <img [src]="course.imageUrl" [alt]="t(course.imageAlt)" loading="lazy" (error)="hideBrokenImage($event)" />
+            <app-icon class="media-icon" [name]="category.icon" />
+            <img [src]="category.imageUrl" [alt]="t(category.imageAlt)" loading="lazy" (error)="hideBrokenImage($event)" />
           </div>
           <div class="course-body">
             <div class="course-heading">
-              <span class="subject-icon"><app-icon [name]="course.icon" /></span>
-              <h3 [id]="'course-' + course.id">{{ course.name }}</h3>
+              <span class="subject-icon"><app-icon [name]="category.icon" /></span>
+              <h3 [id]="'category-' + category.id">{{ category.name }}</h3>
             </div>
-            <p class="course-tagline">{{ t(course.tagline) }}</p>
-            <p class="course-description">{{ t(course.description) }}</p>
-            @if (summaries()[course.id]; as summary) {
+            <p class="course-tagline">{{ t(category.tagline) }}</p>
+            <p class="course-description">{{ t(category.description) }}</p>
+            @if (summaries()[category.id]; as summary) {
               <div class="course-progress">
                 <div class="progress-track" role="progressbar" [attr.aria-valuenow]="summary.completed"
                   aria-valuemin="0" [attr.aria-valuemax]="summary.total"
@@ -51,9 +51,9 @@
             }
           </div>
           <div class="course-footer">
-            <a class="btn" [routerLink]="['/belajar', course.id]"
-              [attr.aria-label]="preferences.text('Mulai belajar ' + course.name, 'Start learning ' + course.name)">
-              {{ preferences.text('Mulai Belajar', 'Start Learning') }}
+            <a class="btn" [routerLink]="['/kategori', category.id]"
+              [attr.aria-label]="preferences.text('Lihat paket ' + category.name, 'View ' + category.name + ' packages')">
+              {{ preferences.text('Lihat Paket', 'View Packages') }}
               <app-icon name="chevron" />
             </a>
           </div>

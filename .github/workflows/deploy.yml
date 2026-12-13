@@ -1,5 +1,5 @@
 
-name: Deploy Akademu
+name: Deploy Omahsinau
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
         run: npm run build:pages
 
       - name: Add SPA fallback
-        run: cp dist/akademu/browser/index.html dist/akademu/browser/404.html
+        run: cp dist/omahsinau/browser/index.html dist/omahsinau/browser/404.html
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v6
@@ -48,7 +48,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/akademu/browser
+          path: dist/omahsinau/browser
 
   deploy:
     environment:

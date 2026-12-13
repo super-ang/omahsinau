@@ -3,12 +3,12 @@
     [group]="groupLabel()">
     <div class="material-toolbar">
       <a class="back-link" [routerLink]="['/belajar', page.course.id]">
-        <app-icon class="back" name="chevron" />{{ preferences.text('Kembali ke daftar materi', 'Back to material list') }}
+        <app-icon class="back" name="chevron" />{{ preferences.text('Kembali ke paket', 'Back to package') }}
       </a>
       @if (submitted()) {
         <span class="badge success"><app-icon name="check" />{{ preferences.text('Selesai', 'Completed') }}</span>
       } @else {
-        <span class="badge">{{ total() }} {{ preferences.text('soal latihan', 'practice questions') }}</span>
+        <span class="badge">{{ total() }} {{ preferences.text('contoh soal', 'sample questions') }}</span>
       }
     </div>
 
@@ -17,8 +17,8 @@
         [attr.aria-pressed]="stage() === 'lesson'" (click)="showLesson()">
         <span class="step-bubble" aria-hidden="true">1</span>
         <span class="step-text">
-          <strong>{{ preferences.text('Materi', 'Lesson') }}</strong>
-          <small>{{ preferences.text('Cara mengerjakan soal', 'How to work the questions') }}</small>
+          <strong>{{ preferences.text('Materi & Pembahasan', 'Materials & Explanations') }}</strong>
+          <small>{{ preferences.text('Video, text, PDF, audio, dan cara mengerjakan', 'Video, text, PDF, audio, and methods') }}</small>
         </span>
       </button>
       <button type="button" class="material-step" [class.active]="stage() === 'practice'"
@@ -27,9 +27,9 @@
           @if (submitted()) { <app-icon name="check" /> } @else { 2 }
         </span>
         <span class="step-text">
-          <strong>{{ preferences.text('Latihan soal', 'Practice questions') }}</strong>
+          <strong>{{ preferences.text('Latihan & Pembahasan', 'Practice & Explanations') }}</strong>
           <small>
-            {{ total() }} {{ preferences.text('soal', 'questions') }} ·
+            {{ total() }} {{ preferences.text('contoh soal', 'sample questions') }} ·
             {{ submitted() ? preferences.text('selesai', 'completed') : preferences.text('tanpa timer', 'no timer') }}
           </small>
         </span>
@@ -40,12 +40,55 @@
       <article class="card guide-card" aria-labelledby="guide-title">
         <header class="guide-head">
           <div>
-            <p class="eyebrow">{{ preferences.text('Materi · Cara mengerjakan', 'Lesson · How to work the questions') }}</p>
+            <p class="eyebrow">{{ preferences.text('Materi & Pembahasan · Cara mengerjakan', 'Materials & Explanations · How to work the questions') }}</p>
             <h2 id="guide-title" tabindex="-1">{{ t(page.material.title) }}</h2>
             <p class="guide-intro">{{ t(page.material.intro) }}</p>
           </div>
-          <span class="lesson-count">{{ total() }} {{ preferences.text('soal latihan', 'practice questions') }}</span>
+          <span class="lesson-count">{{ total() }} {{ preferences.text('contoh soal', 'sample questions') }}</span>
         </header>
+
+        <section class="guide-tips" aria-labelledby="resources-title">
+          <h3 id="resources-title">{{ preferences.text('Materi & Pembahasan', 'Materials & Explanations') }}</h3>
+          <ul style="display: grid; gap: 14px; margin: 0; padding: 0; list-style: none">
+            @for (resource of page.material.resources; track resource.id) {
+              <li style="display: grid; gap: 8px">
+                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px">
+                  <span class="badge"><app-icon [name]="resourceIcons[resource.type]" />{{ resourceTypeLabel(resource.type) }}</span>
+                  <strong>{{ t(resource.title) }}</strong>
+                </div>
+                @if (resource.description) {
+                  <p style="margin: 0">{{ t(resource.description) }}</p>
+                }
+                @switch (resource.type) {
+                  @case ('video') {
+                    @if (resource.url) {
+                      <video controls preload="metadata" [src]="resource.url" [attr.aria-label]="t(resource.title)"
+                        style="width: 100%; border-radius: 8px"></video>
+                    }
+                  }
+                  @case ('audio') {
+                    @if (resource.url) {
+                      <audio controls preload="metadata" [src]="resource.url" [attr.aria-label]="t(resource.title)"
+                        style="width: 100%"></audio>
+                    }
+                  }
+                  @case ('pdf') {
+                    @if (resource.url) {
+                      <a class="btn soft" [href]="resource.url" target="_blank" rel="noopener">
+                        <app-icon name="file" />{{ preferences.text('Buka file PDF', 'Open PDF file') }}
+                      </a>
+                    }
+                  }
+                  @case ('text') {
+                    @if (resource.body) {
+                      <p style="margin: 0">{{ t(resource.body) }}</p>
+                    }
+                  }
+                }
+              </li>
+            }
+          </ul>
+        </section>
 
         <ol class="guide-steps">
           @for (step of page.material.steps; track $index) {
@@ -77,7 +120,7 @@
           </p>
         </div>
         <button type="button" class="btn" (click)="startPractice()">
-          {{ submitted() ? preferences.text('Lihat hasil dan pembahasan', 'View result and explanations') : preferences.text('Mulai latihan soal', 'Start practice questions') }}
+          {{ submitted() ? preferences.text('Lihat hasil dan pembahasan', 'View result and explanations') : preferences.text('Mulai latihan & pembahasan', 'Start practice & explanations') }}
           <app-icon name="chevron" />
         </button>
       </section>
@@ -97,7 +140,7 @@
                 {{ preferences.text('Dikumpulkan ' + submittedAt() + '. Pembahasan setiap soal ada di bawah.', 'Submitted ' + submittedAt() + '. The explanation for each question is below.') }}
               </p>
             </div>
-            <span class="badge success"><app-icon name="check" />{{ preferences.text('Materi selesai', 'Material completed') }}</span>
+            <span class="badge success"><app-icon name="check" />{{ preferences.text('Materi & pembahasan selesai', 'Materials & explanations completed') }}</span>
             <div class="result-actions">
               @if (nextMaterial(); as next) {
                 <a class="btn" [routerLink]="['/belajar', page.course.id, 'materi', next.id]">
@@ -105,14 +148,14 @@
                 </a>
               } @else if (allCompleted()) {
                 <a class="btn" [routerLink]="['/belajar', page.course.id, 'ujian']">
-                  <app-icon name="flag" />{{ preferences.text('Kerjakan ujian akhir', 'Take the final exam') }}
+                  <app-icon name="flag" />{{ preferences.text('Kerjakan Try Out', 'Take the Try Out') }}
                 </a>
               }
               <button type="button" class="btn soft" (click)="showLesson()">
-                <app-icon name="book" />{{ preferences.text('Baca materi lagi', 'Read the lesson again') }}
+                <app-icon name="book" />{{ preferences.text('Baca materi & pembahasan lagi', 'Read the materials & explanations again') }}
               </button>
               <a class="btn soft" [routerLink]="['/belajar', page.course.id]">
-                {{ preferences.text('Kembali ke daftar materi', 'Back to material list') }}
+                {{ preferences.text('Kembali ke paket', 'Back to package') }}
               </a>
             </div>
           </section>
@@ -244,7 +287,7 @@
             </div>
 
             <nav id="practice-numbers" class="number-list" tabindex="-1"
-              [attr.aria-label]="preferences.text('Nomor soal latihan', 'Practice question numbers')">
+              [attr.aria-label]="preferences.text('Nomor contoh soal', 'Sample question numbers')">
               @for (question of page.material.questions; track question.id; let i = $index) {
                 <button type="button" class="number" [class.answered]="isAnswered(question.id)"
                   [class.current]="i === currentIndex()" [attr.aria-current]="i === currentIndex() ? 'step' : null"
@@ -304,7 +347,7 @@
     [description]="preferences.text('Alamat ini tidak cocok dengan materi mana pun.', 'This address does not match any material.')"
     [group]="preferences.text('Belajar', 'Learn')">
     <div class="card empty-state" role="alert">
-      <p>{{ preferences.text('Periksa kembali tautannya, atau pilih kategori dari beranda.', 'Check the link again, or choose a category from the home page.') }}</p>
+      <p>{{ preferences.text('Periksa kembali tautannya, atau pilih paket dari kategori.', 'Check the link again, or choose a package from a category.') }}</p>
       <a class="btn" routerLink="/">{{ preferences.text('Kembali ke beranda', 'Back to home') }}</a>
     </div>
   </app-feature-page>

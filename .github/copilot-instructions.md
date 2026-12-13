@@ -1,6 +1,6 @@
-# Akademu: Coding Guidelines
+# Omahsinau: Coding Guidelines
 
-Before editing, read the relevant section of the [README](../README.md) and inspect the closest existing page. Keep changes scoped to Akademu and its established patterns; do not introduce dependencies, a backend, or a new visual system unless requested.
+Before editing, read the relevant section of the [README](../README.md) and inspect the closest existing page. Keep changes scoped to Omahsinau and its established patterns; do not introduce dependencies, a backend, or a new visual system unless requested.
 
 ## Angular pages and navigation
 
@@ -20,7 +20,7 @@ Before editing, read the relevant section of the [README](../README.md) and insp
 
 ## GitHub Pages
 
-- GitHub Pages is static hosting. Use `npm run build:pages` and keep the `/akademu/` base path aligned with the repository name.
+- GitHub Pages is static hosting. Use `npm run build:pages` and keep the `/omahsinau/` base path aligned with the repository name.
 - Authentication is a frontend demo only; do not treat static files or client-side guards as access control.
 
 ## Verification

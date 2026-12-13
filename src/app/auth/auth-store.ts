@@ -2,7 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import type { Profile } from '../shared/profile';
 
-export const AUTH_STORAGE_KEY = 'akademu.auth.session';
+export const AUTH_STORAGE_KEY = 'omahsinau.auth.session';
 
 export interface DemoAccount {
   readonly username: string;
@@ -13,14 +13,14 @@ export interface DemoAccount {
 /** Dummy accounts, kept client-side until a real backend exists. */
 export const DEMO_ACCOUNTS: readonly DemoAccount[] = [
   {
-    username: 'academu',
+    username: 'omahsinau',
     password: 'P@ssw0rd312',
     profile: {
-      id: 'academu',
-      name: 'Academu',
-      email: 'academu@akademu.id',
+      id: 'omahsinau',
+      name: 'Omahsinau',
+      email: 'admin@omahsinau.id',
       role: 'Administrator',
-      initials: 'AC',
+      initials: 'OS',
       photoUrl: '',
     },
   },
@@ -59,7 +59,7 @@ export class AuthStore {
       const username = this.document.defaultView?.localStorage.getItem(AUTH_STORAGE_KEY);
       return DEMO_ACCOUNTS.find((account) => account.username === username)?.profile ?? null;
     } catch (error) {
-      console.error('Akademu: unable to read the saved session.', error);
+      console.error('Omahsinau: unable to read the saved session.', error);
       return null;
     }
   }
@@ -76,7 +76,7 @@ export class AuthStore {
         storage?.setItem(AUTH_STORAGE_KEY, username);
       }
     } catch (error) {
-      console.error('Akademu: unable to save the session.', error);
+      console.error('Omahsinau: unable to save the session.', error);
     }
   }
 }

@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BERANDA_BANNER, COURSE_CATALOG } from '../../data/course-catalog';
+import {
+  BERANDA_BANNER,
+  CATEGORY_CATALOG,
+  packagesInCategory,
+} from '../../data/course-catalog';
 import { Copy, localize } from '../../data/subject-types';
 import { Icon } from '../../layout/icon';
 import { LayoutPreferences } from '../../layout/layout-preferences';
@@ -16,7 +20,7 @@ import { CourseProgressStore } from '../course/course-progress-store';
 })
 export class Home {
   readonly preferences = inject(LayoutPreferences);
-  readonly courses = COURSE_CATALOG;
+  readonly categories = CATEGORY_CATALOG;
   readonly banner = BERANDA_BANNER;
   private readonly progressStore = inject(CourseProgressStore);
 
@@ -27,34 +31,25 @@ export class Home {
       string,
       { completed: number; total: number; label: string; percent: number }
     > = {};
-    for (const course of this.courses) {
-      const total = course.materialIds.length;
-      const completed = ready ? this.progressStore.completedMaterialCount(course.id) : 0;
-      const exam = ready ? this.progressStore.exam(course.id) : null;
+    for (const category of this.categories) {
+      const packages = packagesInCategory(category.id);
+      const total = packages.reduce((sum, item) => sum + item.materialIds.length, 0);
+      const completed = ready
+        ? packages.reduce(
+            (sum, item) => sum + this.progressStore.completedMaterialCount(item.id),
+            0,
+          )
+        : 0;
       const percent = total ? Math.round((completed / total) * 100) : 0;
-      let label: string;
-      if (exam?.submittedAt) {
-        label = text(
-          'Ujian selesai. Lihat hasil atau ulangi ujian.',
-          'Exam completed. View the result or retake it.',
-        );
-      } else if (completed === total) {
-        label = text(
-          'Semua materi selesai. Ujian sudah terbuka.',
-          'All materials completed. The exam is unlocked.',
-        );
-      } else if (completed > 0) {
-        label = text(
-          `${completed} dari ${total} materi selesai.`,
-          `${completed} of ${total} materials completed.`,
-        );
-      } else {
-        label = text(
-          `${total} materi menanti. Mulai dari materi pertama.`,
-          `${total} materials await. Start with the first one.`,
-        );
-      }
-      summaries[course.id] = { completed, total, label, percent };
+      summaries[category.id] = {
+        completed,
+        total,
+        percent,
+        label: text(
+          `${packages.length} paket · ${completed} dari ${total} materi selesai.`,
+          `${packages.length} packages · ${completed} of ${total} materials completed.`,
+        ),
+      };
     }
     return summaries;
   });

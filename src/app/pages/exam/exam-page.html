@@ -1,26 +1,26 @@
 @if (course(); as course) {
-  <app-feature-page [pageTitle]="preferences.text('Ujian ' + course.name, course.name + ' exam')"
+  <app-feature-page [pageTitle]="preferences.text('Try Out ' + course.name, course.name + ' Try Out')"
     [description]="preferences.text('Kerjakan seluruh soal dalam waktu terbatas. Waktu baru berjalan setelah kamu mengonfirmasi.', 'Answer every question within the time limit. The timer only starts after you confirm.')"
-    [group]="preferences.text('Ujian akhir', 'Final exam')">
+    [group]="preferences.text('Try Out Soal', 'Question Try Out')">
     <div class="exam-toolbar">
       <a class="back-link" [routerLink]="['/belajar', course.id]">
-        <app-icon class="back" name="chevron" />{{ preferences.text('Kembali ke daftar materi', 'Back to material list') }}
+        <app-icon class="back" name="chevron" />{{ preferences.text('Kembali ke paket', 'Back to package') }}
       </a>
       @if (!submitted()) {
         <span class="badge" [class.info]="startedAt()">
           {{ answeredCount() }}/{{ total() }} {{ preferences.text('dijawab', 'answered') }}
         </span>
       } @else {
-        <span class="badge success"><app-icon name="check" />{{ preferences.text('Ujian selesai', 'Exam completed') }}</span>
+        <span class="badge success"><app-icon name="check" />{{ preferences.text('Try out selesai', 'Try out completed') }}</span>
       }
     </div>
 
     @if (resultAttempt(); as attempt) {
       <app-practice-result [subject]="course.subject" [attempt]="attempt"
-        [resultTitle]="preferences.text('Hasil ujian akhir', 'Final exam result')"
-        [restartLabel]="preferences.text('Ulangi ujian', 'Retake exam')"
+        [resultTitle]="preferences.text('Hasil Try Out', 'Try Out result')"
+        [restartLabel]="preferences.text('Ulangi try out', 'Retake try out')"
         [lessonLink]="['/belajar', course.id]"
-        [lessonLabel]="preferences.text('Kembali ke daftar materi', 'Back to material list')"
+        [lessonLabel]="preferences.text('Kembali ke paket', 'Back to package')"
         (restart)="restart()" />
     } @else {
       <div class="exam-stage" [class.blurred]="introOpen()" [attr.inert]="introOpen() ? '' : null"
@@ -110,9 +110,9 @@
 
             <p class="start-note" role="status">
               @if (!startedAt()) {
-                {{ preferences.text('Waktu belum berjalan. Konfirmasi dulu untuk memulai ujian.', 'The timer has not started. Confirm first to begin the exam.') }}
+                {{ preferences.text('Waktu belum berjalan. Konfirmasi dulu untuk memulai try out.', 'The timer has not started. Confirm first to begin the try out.') }}
               } @else {
-                {{ preferences.text('Ujian berlangsung. Jawaban tersimpan otomatis.', 'The exam is running. Answers are saved automatically.') }}
+                {{ preferences.text('Try out berlangsung. Jawaban tersimpan otomatis.', 'The try out is running. Answers are saved automatically.') }}
               }
             </p>
             <div class="exam-actions">
@@ -130,10 +130,10 @@
 
     <dialog #introDialog class="intro-dialog" aria-labelledby="intro-title" aria-describedby="intro-desc"
       (cancel)="onIntroCancel($event)">
-      <p class="eyebrow">{{ course.name }} · {{ preferences.text('Ujian akhir', 'Final exam') }}</p>
-      <h2 id="intro-title">{{ preferences.text('Kerjakan ujian sekarang?', 'Start the exam now?') }}</h2>
+      <p class="eyebrow">{{ course.name }} · {{ preferences.text('Try Out Soal', 'Question Try Out') }}</p>
+      <h2 id="intro-title">{{ preferences.text('Kerjakan try out sekarang?', 'Start the try out now?') }}</h2>
       <p id="intro-desc" class="muted">
-        {{ preferences.text('Waktu ' + course.examDurationMinutes + ' menit baru mulai berjalan setelah kamu menekan tombol di bawah. Soal di belakang modal ini sengaja diburamkan sampai ujian dimulai.', 'The ' + course.examDurationMinutes + '-minute timer starts only after you press the button below. The questions behind this dialog are deliberately blurred until the exam begins.') }}
+        {{ preferences.text('Waktu ' + course.examDurationMinutes + ' menit baru mulai berjalan setelah kamu menekan tombol di bawah. Soal di belakang modal ini sengaja diburamkan sampai try out dimulai.', 'The ' + course.examDurationMinutes + '-minute timer starts only after you press the button below. The questions behind this dialog are deliberately blurred until the try out begins.') }}
       </p>
       <dl class="exam-summary">
         <div><dt>{{ preferences.text('Soal', 'Questions') }}</dt><dd>{{ total() }}</dd></div>
@@ -173,11 +173,11 @@
     </dialog>
   </app-feature-page>
 } @else {
-  <app-feature-page [pageTitle]="preferences.text('Kategori tidak ditemukan', 'Category not found')"
-    [description]="preferences.text('Alamat ini tidak cocok dengan kategori mana pun.', 'This address does not match any category.')"
-    [group]="preferences.text('Ujian akhir', 'Final exam')">
+  <app-feature-page [pageTitle]="preferences.text('Paket tidak ditemukan', 'Package not found')"
+    [description]="preferences.text('Alamat ini tidak cocok dengan paket mana pun.', 'This address does not match any package.')"
+    [group]="preferences.text('Try Out Soal', 'Question Try Out')">
     <div class="card empty-state" role="alert">
-      <p>{{ preferences.text('Periksa kembali tautannya, atau pilih kategori dari beranda.', 'Check the link again, or choose a category from the home page.') }}</p>
+      <p>{{ preferences.text('Periksa kembali tautannya, atau pilih paket dari kategori.', 'Check the link again, or choose a package from a category.') }}</p>
       <a class="btn" routerLink="/">{{ preferences.text('Kembali ke beranda', 'Back to home') }}</a>
     </div>
   </app-feature-page>

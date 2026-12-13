@@ -14,7 +14,12 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { findCourse, findMaterial, materialIndex } from '../../data/courses';
+import {
+  findCourse,
+  findMaterial,
+  materialIndex,
+  type ResourceType,
+} from '../../data/courses';
 import { questionPoints, questionStatus, sectionOf } from '../../data/scoring';
 import { Copy, localize, OPTION_LETTERS } from '../../data/subject-types';
 import { Icon } from '../../layout/icon';
@@ -35,6 +40,12 @@ type MaterialStage = 'lesson' | 'practice';
 export class MaterialPage {
   readonly preferences = inject(LayoutPreferences);
   readonly letters = OPTION_LETTERS;
+  readonly resourceIcons = {
+    video: 'eye',
+    text: 'book',
+    pdf: 'file',
+    audio: 'chat',
+  } as const;
   private readonly store = inject(CourseProgressStore);
   private readonly route = inject(ActivatedRoute);
   private readonly injector = inject(Injector);
@@ -183,6 +194,19 @@ export class MaterialPage {
 
   t(copy: Copy): string {
     return localize(copy, this.preferences.language());
+  }
+
+  resourceTypeLabel(type: ResourceType): string {
+    switch (type) {
+      case 'video':
+        return this.preferences.text('Video', 'Video');
+      case 'text':
+        return this.preferences.text('Text Materi', 'Lesson Text');
+      case 'pdf':
+        return this.preferences.text('File PDF', 'PDF File');
+      case 'audio':
+        return this.preferences.text('Audio', 'Audio');
+    }
   }
 
   isAnswered(questionId: string): boolean {

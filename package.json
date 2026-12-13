@@ -1,11 +1,11 @@
 {
-  "name": "akademu",
+  "name": "omahsinau",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href /akademu/",
+    "build:pages": "ng build --configuration production --base-href /omahsinau/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

@@ -1,7 +1,7 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { afterNextRender, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
-export const COURSE_PROGRESS_STORAGE_KEY = 'akademu.course.progress.v1';
+export const COURSE_PROGRESS_STORAGE_KEY = 'omahsinau.course.progress.v1';
 
 export type ExamSubmitReason = 'manual' | 'timeout';
 
@@ -195,7 +195,7 @@ export class CourseProgressStore {
       }
       return state;
     } catch (error) {
-      console.error('Akademu: unable to read saved course progress.', error);
+      console.error('Omahsinau: unable to read saved course progress.', error);
       return {};
     }
   }
@@ -210,7 +210,7 @@ export class CourseProgressStore {
         JSON.stringify(this.state()),
       );
     } catch (error) {
-      console.error('Akademu: unable to save course progress.', error);
+      console.error('Omahsinau: unable to save course progress.', error);
     }
   }
 }

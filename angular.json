@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "akademu": {
+    "omahsinau": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -62,10 +62,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "akademu:build:production"
+              "buildTarget": "omahsinau:build:production"
             },
             "development": {
-              "buildTarget": "akademu:build:development"
+              "buildTarget": "omahsinau:build:development"
             }
           },
           "defaultConfiguration": "development"

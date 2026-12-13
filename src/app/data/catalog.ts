@@ -60,8 +60,8 @@ export const SUBJECT_CATALOG: readonly SubjectInfo[] = [
     parts: 'Deret · Verbal · Penalaran',
     contentLanguage: 'id',
     formatNote: {
-      id: 'Psikotes tidak punya format baku nasional; setiap lembaga memakai alat tesnya sendiri. Ini format latihan Akademu: 40 soal kemampuan kognitif dalam 30 menit.',
-      en: 'Psychological tests have no national standard format; each institution uses its own instruments. This is an Akademu practice format: 40 cognitive questions in 30 minutes.',
+      id: 'Psikotes tidak punya format baku nasional; setiap lembaga memakai alat tesnya sendiri. Ini format latihan Omahsinau: 40 soal kemampuan kognitif dalam 30 menit.',
+      en: 'Psychological tests have no national standard format; each institution uses its own instruments. This is an Omahsinau practice format: 40 cognitive questions in 30 minutes.',
     },
   },
 ];

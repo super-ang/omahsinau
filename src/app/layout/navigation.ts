@@ -1,5 +1,5 @@
 import type { IconName } from './icon';
-import { SUBJECT_CATALOG } from '../data/catalog';
+import { CATEGORY_CATALOG } from '../data/course-catalog';
 
 export interface NavigationItem {
   label: string;
@@ -12,10 +12,10 @@ export const HOME_NAVIGATION: NavigationItem = { label: 'Beranda', path: '/', ic
 
 export const MAIN_NAVIGATION: readonly NavigationItem[] = [
   HOME_NAVIGATION,
-  ...SUBJECT_CATALOG.map((subject) => ({
-    label: subject.name,
-    path: `/belajar/${subject.id}`,
-    icon: subject.icon,
+  ...CATEGORY_CATALOG.map((category) => ({
+    label: category.name,
+    path: `/kategori/${category.id}`,
+    icon: category.icon,
   })),
 ];
 export const UI_ELEMENT_NAVIGATION: readonly NavigationItem[] = [];

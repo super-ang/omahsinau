@@ -19,7 +19,7 @@ describe('Practice page', () => {
     HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) { this.open = true; });
     HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) { this.open = false; });
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    TestBed.inject(AuthStore).login('academu', 'P@ssw0rd312');
+    TestBed.inject(AuthStore).login('omahsinau', 'P@ssw0rd312');
   });
 
   afterEach(() => vi.unstubAllGlobals());

@@ -1,8 +1,28 @@
 import { CPNS } from './cpns';
-import { COURSE_CATALOG, type CourseInfo } from './course-catalog';
+import {
+  COURSE_CATALOG,
+  findCategory,
+  type CategoryInfo,
+  type CourseInfo,
+} from './course-catalog';
 import { PSIKOTEST } from './psikotest';
+import { SIMAKUI } from './simakui';
+import { SMA12 } from './sma12';
 import type { Copy, Question, Subject } from './subject-types';
 import { TOEFL } from './toefl';
+
+export type ResourceType = 'video' | 'text' | 'pdf' | 'audio';
+
+export interface MaterialResource {
+  id: string;
+  type: ResourceType;
+  title: Copy;
+  description?: Copy;
+  /** Video, audio, or PDF location. */
+  url?: string;
+  /** Inline text shown for `text` resources. */
+  body?: Copy;
+}
 
 export interface CourseMaterial {
   id: string;
@@ -11,11 +31,15 @@ export interface CourseMaterial {
   intro: Copy;
   steps: readonly Copy[];
   tips: readonly Copy[];
+  resources: readonly MaterialResource[];
   questions: readonly Question[];
 }
 
+type MaterialSeed = Omit<CourseMaterial, 'resources'>;
+
 export interface Course extends CourseInfo {
   subject: Subject;
+  category: CategoryInfo;
   materials: readonly CourseMaterial[];
 }
 
@@ -23,7 +47,54 @@ const SUBJECTS: Readonly<Record<string, Subject>> = {
   cpns: CPNS,
   toefl: TOEFL,
   psikotest: PSIKOTEST,
+  sma12: SMA12,
+  simakui: SIMAKUI,
 };
+
+const SAMPLE_VIDEO = 'https://www.w3schools.com/html/mov_bbb.mp4';
+const SAMPLE_AUDIO = 'https://www.w3schools.com/html/horse.mp3';
+const SAMPLE_PDF = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+
+function materialResources(materialId: string, intro: Copy): readonly MaterialResource[] {
+  return [
+    {
+      id: `${materialId}-video`,
+      type: 'video',
+      title: { id: 'Video materi', en: 'Lesson video' },
+      description: {
+        id: 'Tonton penjelasan singkat sebelum membaca langkah-langkah di bawah.',
+        en: 'Watch a short explanation before reading the steps below.',
+      },
+      url: SAMPLE_VIDEO,
+    },
+    {
+      id: `${materialId}-text`,
+      type: 'text',
+      title: { id: 'Text materi', en: 'Lesson text' },
+      body: intro,
+    },
+    {
+      id: `${materialId}-pdf`,
+      type: 'pdf',
+      title: { id: 'File PDF materi', en: 'Lesson PDF' },
+      description: {
+        id: 'Buka atau unduh rangkuman materi dalam format PDF.',
+        en: 'Open or download the material summary as a PDF.',
+      },
+      url: SAMPLE_PDF,
+    },
+    {
+      id: `${materialId}-audio`,
+      type: 'audio',
+      title: { id: 'Audio materi', en: 'Lesson audio' },
+      description: {
+        id: 'Dengarkan rangkuman materi sambil mengulang pelajaran.',
+        en: 'Listen to the material summary while reviewing the lesson.',
+      },
+      url: SAMPLE_AUDIO,
+    },
+  ];
+}
 
 /** Samples ten questions across a section so a comprehension test covers its topics evenly. */
 function pickQuestions(subject: Subject, sectionId: string, count = 10): readonly Question[] {
@@ -35,7 +106,7 @@ function pickQuestions(subject: Subject, sectionId: string, count = 10): readonl
 }
 
 function materials(subject: Subject): readonly CourseMaterial[] {
-  const definitions: Readonly<Record<string, readonly CourseMaterial[]>> = {
+  const definitions: Readonly<Record<string, readonly MaterialSeed[]>> = {
     cpns: [
       {
         id: 'tiu',
@@ -370,16 +441,192 @@ function materials(subject: Subject): readonly CourseMaterial[] {
         questions: pickQuestions(subject, 'penalaran'),
       },
     ],
+    sma12: [
+      {
+        id: 'matematika',
+        title: { id: 'Matematika — Turunan, Limit, dan Peluang', en: 'Mathematics — Derivatives, Limits, and Probability' },
+        description: {
+          id: 'Ulangi rumus inti Matematika kelas 12 dan latih soal hitungan yang sering keluar.',
+          en: 'Review the core grade-12 Mathematics formulas and practise common calculation questions.',
+        },
+        intro: {
+          id: 'Soal Matematika kelas 12 menuntut ketelitian langkah. Tulis rumus yang dipakai, kerjakan per langkah, lalu periksa kembali satuan dan tanda operasinya.',
+          en: 'Grade-12 Mathematics questions demand careful steps. Write the formula you use, solve step by step, then recheck units and operation signs.',
+        },
+        steps: [
+          {
+            id: 'Untuk turunan, gunakan aturan pangkat: turunan axⁿ adalah n·a·xⁿ⁻¹.',
+            en: 'For derivatives, use the power rule: the derivative of axⁿ is n·a·xⁿ⁻¹.',
+          },
+          {
+            id: 'Untuk limit bentuk 0/0, faktorkan atau sederhanakan pembilang dan penyebut terlebih dahulu.',
+            en: 'For 0/0 limits, factor or simplify the numerator and denominator first.',
+          },
+          {
+            id: 'Untuk peluang, hitung banyak kejadian yang diinginkan dibagi banyak seluruh kemungkinan.',
+            en: 'For probability, divide the number of favourable outcomes by the number of all possible outcomes.',
+          },
+          {
+            id: 'Pada soal cerita, tulis besaran yang diketahui dan yang ditanyakan sebelum menghitung.',
+            en: 'In word problems, write down the known and unknown quantities before calculating.',
+          },
+        ],
+        tips: [
+          {
+            id: 'Periksa kembali tanda negatif dan konstanta C pada hasil integral.',
+            en: 'Recheck negative signs and the constant C in integral answers.',
+          },
+          {
+            id: 'Gunakan nilai sudut istimewa yang sudah dihafal untuk mempercepat soal trigonometri.',
+            en: 'Use memorised special-angle values to speed up trigonometry questions.',
+          },
+        ],
+        questions: pickQuestions(subject, 'matematika'),
+      },
+      {
+        id: 'bahasa',
+        title: { id: 'Bahasa Indonesia — Ejaan dan Teks', en: 'Indonesian — Spelling and Texts' },
+        description: {
+          id: 'Latih kata baku, kalimat efektif, majas, dan struktur teks untuk ujian sekolah.',
+          en: 'Practise standard words, effective sentences, figures of speech, and text structure for the school exam.',
+        },
+        intro: {
+          id: 'Soal Bahasa Indonesia menguji ketelitian membaca. Kenali kata kunci pada soal, lalu bandingkan pilihan yang mirip sebelum memilih.',
+          en: 'Indonesian language questions test careful reading. Identify the keywords, then compare similar options before choosing.',
+        },
+        steps: [
+          {
+            id: 'Untuk soal ejaan, ingat bentuk baku yang tercatat di KBBI dan hindari bentuk lisan.',
+            en: 'For spelling questions, recall the standard KBBI forms and avoid colloquial forms.',
+          },
+          {
+            id: 'Untuk kalimat efektif, buang kata yang berlebihan dan pastikan unsur kalimatnya lengkap.',
+            en: 'For effective sentences, remove redundant words and make sure the sentence elements are complete.',
+          },
+          {
+            id: 'Untuk majas, cocokkan ciri kalimat dengan jenis majas yang paling tepat.',
+            en: 'For figures of speech, match the sentence features with the most suitable type.',
+          },
+          {
+            id: 'Untuk teks, temukan ide pokok di kalimat utama, biasanya di awal atau akhir paragraf.',
+            en: 'For texts, find the main idea in the topic sentence, usually at the start or end of the paragraph.',
+          },
+        ],
+        tips: [
+          {
+            id: 'Jangan memilih jawaban karena katanya terdengar mirip; periksa maknanya.',
+            en: 'Do not choose an answer just because it sounds similar; check the meaning.',
+          },
+          {
+            id: 'Saat membaca paragraf, tandai kalimat yang memuat inti informasi.',
+            en: 'While reading a paragraph, mark the sentence that carries the core information.',
+          },
+        ],
+        questions: pickQuestions(subject, 'bahasa'),
+      },
+    ],
+    simakui: [
+      {
+        id: 'tpa',
+        title: { id: 'TPA — Penalaran dan Hitungan', en: 'TPA — Reasoning and Arithmetic' },
+        description: {
+          id: 'Latih deret, perbandingan, logika, analogi, dan hitungan cepat untuk SIMAK UI.',
+          en: 'Practise series, ratios, logic, analogies, and quick arithmetic for SIMAK UI.',
+        },
+        intro: {
+          id: 'TPA menuntut kecepatan dan ketepatan. Kerjakan soal yang mudah lebih dulu, lalu kembali ke soal yang butuh perhitungan panjang.',
+          en: 'TPA demands speed and accuracy. Answer the easier questions first, then return to those that need longer calculations.',
+        },
+        steps: [
+          {
+            id: 'Untuk deret angka, tulis selisih antarsuku sebelum mencari pola lain.',
+            en: 'For number series, write the differences between terms before looking for other patterns.',
+          },
+          {
+            id: 'Untuk perbandingan, jumlahkan bagian perbandingan lalu tentukan nilai satu bagian.',
+            en: 'For ratios, add the ratio parts and determine the value of one part.',
+          },
+          {
+            id: 'Untuk logika, gambar hubungan himpunan dan jangan menambah asumsi di luar pernyataan.',
+            en: 'For logic, draw the set relationships and do not add assumptions beyond the statements.',
+          },
+          {
+            id: 'Untuk soal kerja sama, gunakan total pekerjaan dalam satuan hari-orang.',
+            en: 'For work-rate problems, use total work measured in person-days.',
+          },
+        ],
+        tips: [
+          {
+            id: 'Perkirakan jawaban sebelum menghitung agar hasil akhir bisa dicek kewajarannya.',
+            en: 'Estimate the answer before calculating so you can sanity-check the result.',
+          },
+          {
+            id: 'Jangan menghabiskan terlalu lama pada satu soal deret; lewati lalu kembali lagi.',
+            en: 'Do not spend too long on one series question; skip it and come back later.',
+          },
+        ],
+        questions: pickQuestions(subject, 'tpa'),
+      },
+      {
+        id: 'bahasa-inggris',
+        title: { id: 'Bahasa Inggris — Grammar dan Vocabulary', en: 'English — Grammar and Vocabulary' },
+        description: {
+          id: 'Perkuat grammar, kosakata, preposition, dan pemahaman kalimat bahasa Inggris.',
+          en: 'Strengthen grammar, vocabulary, prepositions, and English sentence comprehension.',
+        },
+        intro: {
+          id: 'Soal Bahasa Inggris menguji ketepatan struktur dan makna. Tentukan jenis soal lebih dulu, lalu eliminasi pilihan yang jelas salah.',
+          en: 'English questions test structural accuracy and meaning. Identify the question type first, then eliminate clearly wrong options.',
+        },
+        steps: [
+          {
+            id: 'Periksa subjek dan kata kerja untuk soal subject-verb agreement.',
+            en: 'Check the subject and verb for subject-verb agreement questions.',
+          },
+          {
+            id: 'Untuk soal kosakata, tentukan makna kata dalam konteks kalimat, bukan hanya arti kamus.',
+            en: 'For vocabulary questions, determine the word meaning in context, not just the dictionary definition.',
+          },
+          {
+            id: 'Perhatikan pola setelah kata sifat dan kata kerja tertentu, misalnya interested in dan asked to.',
+            en: 'Notice the patterns after specific adjectives and verbs, such as interested in and asked to.',
+          },
+          {
+            id: 'Untuk kalimat pasif, pastikan objek menjadi subjek dan gunakan bentuk be + past participle.',
+            en: 'For passive sentences, make the object the subject and use be + past participle.',
+          },
+        ],
+        tips: [
+          {
+            id: 'Baca kalimat lengkap setelah memilih untuk memastikan strukturnya masuk akal.',
+            en: 'Read the full sentence after choosing to make sure the structure makes sense.',
+          },
+          {
+            id: 'Hati-hati dengan kata yang mirip, seperti good dan well.',
+            en: 'Watch out for similar words, such as good and well.',
+          },
+        ],
+        questions: pickQuestions(subject, 'bahasa-inggris'),
+      },
+    ],
   };
-  return definitions[subject.id] ?? [];
+  const seeds = definitions[subject.id] ?? [];
+  return seeds.map((material) => ({
+    ...material,
+    resources: materialResources(material.id, material.intro),
+  }));
 }
 
 export const COURSES: readonly Course[] = COURSE_CATALOG.map((info) => {
-  const subject = SUBJECTS[info.id];
+  const subject = SUBJECTS[info.subjectId];
   if (!subject) {
-    throw new Error(`Missing subject data for course "${info.id}".`);
+    throw new Error(`Missing subject data for package "${info.id}".`);
   }
-  return { ...info, subject, materials: materials(subject) };
+  const category = findCategory(info.categoryId);
+  if (!category) {
+    throw new Error(`Missing category "${info.categoryId}" for package "${info.id}".`);
+  }
+  return { ...info, subject, category, materials: materials(subject) };
 });
 
 export function findCourse(id: string | null | undefined): Course | undefined {
