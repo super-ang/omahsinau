@@ -1,0 +1,65 @@
+@if (category(); as category) {
+  <app-feature-page [pageTitle]="category.name" [description]="t(category.tagline)"
+    [group]="preferences.text('Kategori belajar', 'Learning category')">
+    <section class="catalog" aria-labelledby="package-title">
+      <header class="catalog-heading">
+        <p class="eyebrow">{{ preferences.text('Paket latihan', 'Practice packages') }}</p>
+        <h2 id="package-title">{{ preferences.text('Pilih paket ' + category.name, 'Choose a ' + category.name + ' package') }}</h2>
+        <p class="muted">{{ t(category.description) }}</p>
+      </header>
+
+      <ul class="subject-grid">
+        @for (course of packages(); track course.id) {
+          <li>
+            <article class="card subject-card" [attr.aria-labelledby]="'package-' + course.id">
+              <div class="course-media">
+                <app-icon class="media-icon" [name]="course.icon" />
+                <img [src]="course.imageUrl" [alt]="t(course.imageAlt)" loading="lazy" (error)="hideBrokenImage($event)" />
+              </div>
+              <div class="course-body">
+                <div class="course-heading">
+                  <span class="subject-icon"><app-icon [name]="course.icon" /></span>
+                  <h3 [id]="'package-' + course.id">{{ course.name }}</h3>
+                </div>
+                <p class="course-tagline">{{ t(course.tagline) }}</p>
+                <p class="course-description">{{ t(course.description) }}</p>
+                @if (summaries()[course.id]; as summary) {
+                  <div class="course-progress">
+                    <div class="progress-track" role="progressbar" [attr.aria-valuenow]="summary.completed"
+                      aria-valuemin="0" [attr.aria-valuemax]="summary.total"
+                      [attr.aria-label]="preferences.text('Materi selesai', 'Materials completed')">
+                      <span [style.width.%]="summary.percent"></span>
+                    </div>
+                    <p class="course-status" role="status">{{ summary.label }}</p>
+                  </div>
+                }
+              </div>
+              <div class="course-footer">
+                <a class="btn" [routerLink]="['/belajar', course.id]"
+                  [attr.aria-label]="preferences.text('Buka paket ' + course.name, 'Open ' + course.name)">
+                  {{ preferences.text('Buka Paket', 'Open Package') }}
+                  <app-icon name="chevron" />
+                </a>
+              </div>
+            </article>
+          </li>
+        } @empty {
+          <li class="card empty">{{ preferences.text('Belum ada paket yang tersedia.', 'No packages are available yet.') }}</li>
+        }
+      </ul>
+    </section>
+
+    <p style="margin-top: 20px">
+      <a class="btn soft" routerLink="/">{{ preferences.text('Kembali ke beranda', 'Back to home') }}</a>
+    </p>
+  </app-feature-page>
+} @else {
+  <app-feature-page [pageTitle]="preferences.text('Kategori tidak ditemukan', 'Category not found')"
+    [description]="preferences.text('Alamat ini tidak cocok dengan kategori mana pun.', 'This address does not match any category.')"
+    [group]="preferences.text('Kategori belajar', 'Learning category')">
+    <div class="card empty-state" role="alert">
+      <p>{{ preferences.text('Periksa kembali tautannya, atau pilih kategori dari beranda.', 'Check the link again, or choose a category from the home page.') }}</p>
+      <a class="btn" routerLink="/">{{ preferences.text('Kembali ke beranda', 'Back to home') }}</a>
+    </div>
+  </app-feature-page>
+}
