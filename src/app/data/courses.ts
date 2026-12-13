@@ -1,4 +1,7 @@
 import { CPNS } from './cpns';
+import { CPNS_2019 } from './cpns-2019';
+import { CPNS_2020 } from './cpns-2020';
+import { CPNS_2026 } from './cpns-2026';
 import {
   COURSE_CATALOG,
   findCategory,
@@ -45,6 +48,10 @@ export interface Course extends CourseInfo {
 
 const SUBJECTS: Readonly<Record<string, Subject>> = {
   cpns: CPNS,
+  'cpns-2019': CPNS_2019,
+  'cpns-2020': CPNS_2020,
+  'cpns-2024': CPNS,
+  'cpns-2026': CPNS_2026,
   toefl: TOEFL,
   psikotest: PSIKOTEST,
   sma12: SMA12,
@@ -101,6 +108,10 @@ function pickQuestions(subject: Subject, sectionId: string, count = 10): readonl
   const pool = subject.questions.filter((question) => question.section === sectionId);
   if (pool.length <= count) {
     return pool;
+  }
+  if (subject.id.startsWith('cpns')) {
+    // CPNS year banks put their year-specific questions first.
+    return pool.slice(0, count);
   }
   return Array.from({ length: count }, (_, index) => pool[Math.floor((index * pool.length) / count)]);
 }
@@ -610,7 +621,8 @@ function materials(subject: Subject): readonly CourseMaterial[] {
       },
     ],
   };
-  const seeds = definitions[subject.id] ?? [];
+  const materialKey = subject.id.startsWith('cpns') ? 'cpns' : subject.id;
+  const seeds = definitions[materialKey] ?? [];
   return seeds.map((material) => ({
     ...material,
     resources: materialResources(material.id, material.intro),

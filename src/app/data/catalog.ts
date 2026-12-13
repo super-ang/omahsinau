@@ -18,8 +18,8 @@ export const SUBJECT_CATALOG: readonly SubjectInfo[] = [
     parts: 'TWK · TIU · TKP',
     contentLanguage: 'id',
     formatNote: {
-      id: 'Mengikuti ketentuan SKD CPNS 2026: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, dengan ambang batas formasi umum TWK 65, TIU 80, TKP 166.',
-      en: 'Follows the 2026 CPNS SKD rules: 110 questions (TWK 30, TIU 35, TKP 45) in 100 minutes, with general-formation thresholds of TWK 65, TIU 80, TKP 166.',
+      id: 'Mengikuti ketentuan SKD CPNS 2024: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, dengan ambang batas formasi umum TWK 65, TIU 80, TKP 166.',
+      en: 'Follows the 2024 CPNS SKD rules: 110 questions (TWK 30, TIU 35, TKP 45) in 100 minutes, with general-formation thresholds of TWK 65, TIU 80, TKP 166.',
     },
   },
   {

@@ -72,7 +72,7 @@ describe('Course flow', () => {
       await click(harness, root.querySelector('.question-panel .option input'));
       if (question === 2) {
         await click(harness, saveButton());
-        expect(store.materialDraft('cpns-2026', 'tiu')?.answers).toHaveProperty('cpns-tiu-1');
+        expect(store.materialDraft('cpns-2026', 'tiu')?.answers).toHaveProperty('cpns-2026-tiu-1');
         expect(root.querySelector('.save-status')?.textContent).toContain('Tersimpan');
       }
       if (question < 9) {

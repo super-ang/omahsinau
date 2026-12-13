@@ -12,6 +12,36 @@ describe('Course data', () => {
     }
   });
 
+  it('builds distinct year-specific CPNS banks', () => {
+    const cpns = COURSES.filter((course) => course.categoryId === 'cpns');
+    const expected = [
+      { id: 'cpns-2019', count: 100, duration: 90, tkp: 35 },
+      { id: 'cpns-2020', count: 100, duration: 90, tkp: 35 },
+      { id: 'cpns-2024', count: 110, duration: 100, tkp: 45 },
+      { id: 'cpns-2026', count: 110, duration: 100, tkp: 45 },
+    ];
+
+    expect(cpns.map((course) => course.id)).toEqual(expected.map((item) => item.id));
+    for (const [index, course] of cpns.entries()) {
+      expect(course.subject.questions.length).toBe(expected[index].count);
+      expect(course.examQuestionCount).toBe(expected[index].count);
+      expect(course.examDurationMinutes).toBe(expected[index].duration);
+      expect(course.subject.questions.filter((question) => question.section === 'tkp')).toHaveLength(
+        expected[index].tkp,
+      );
+    }
+
+    const examSignatures = cpns.map((course) =>
+      course.subject.questions.map((question) => question.id).sort().join('|'),
+    );
+    expect(new Set(examSignatures).size).toBe(4);
+
+    const materialSignatures = cpns.map((course) =>
+      course.materials.map((material) => material.questions.map((question) => question.id).join(',')).join('|'),
+    );
+    expect(new Set(materialSignatures).size).toBe(4);
+  });
+
   it('keeps the catalog in sync and builds ten-question materials', () => {
     expect(COURSES.map((course) => course.id)).toEqual(COURSE_CATALOG.map((course) => course.id));
 

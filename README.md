@@ -51,11 +51,22 @@ npm run build:pages
 
 Hasil situs berada di `dist/omahsinau/browser`. Base path tersebut sesuai untuk project site `https://super-ang.github.io/omahsinau/`.
 
+## Referensi bank soal CPNS
+
+Bank soal CPNS disusun sebagai soal latihan orisinal yang mengikuti kisi-kisi dan komposisi tiap tahun, bukan salinan soal ujian. Referensi yang dipakai:
+
+- **CPNS 2019**: 100 soal (30 TWK, 35 TIU, 35 TKP) dalam 90 menit, ambang batas TWK 65, TIU 80, TKP 126. Kisi-kisi: [Kompas — Kisi-kisi Soal CPNS 2019](https://edukasi.kompas.com/read/2020/01/28/09123361/gelar-skd-ini-kisi-kisi-soal-cpns-2019-untuk-tkp-twk-dan-tiu).
+- **CPNS 2020**: 100 soal (30 TWK, 35 TIU, 35 TKP) dengan variasi soal 2020; mengikuti format SKD 100 soal yang digunakan pada siklus 2019/2020.
+- **CPNS 2024**: 110 soal (30 TWK, 35 TIU, 45 TKP) dalam 100 menit, ambang batas TWK 65, TIU 80, TKP 166. Dasar: [KepmenPANRB No. 321 Tahun 2024](https://data-jdih.menpan.go.id/dokumen/2024kepmenpanrb321.pdf) dan [siaran pers BKN 2021 tentang 110 soal/100 menit](https://www.bkn.go.id/wp-content/uploads/2021/08/SIARAN-PERS-Peserta-Calon-PNS-2021-akan-Berkompetisi-dalam-100-Menit-untuk-Menjawab-110-Soal-SKD-dengan-CAT-BKN.pdf).
+- **CPNS 2026**: 110 soal dalam 100 menit dengan kisi-kisi terbaru: Empat Konsensus Kebangsaan, Penalaran Induktif, Penalaran Matriks, Perbandingan Kuantitatif 2–3 data, dan Adaptasi terhadap Perkembangan TIK. Dasar: [KepmenPANRB No. 674 Tahun 2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf) dan ringkasan perubahan [CobaPNS](https://cobatryout.id/cpns/kisi-kisi-skd).
+
+File bank soal per tahun: `src/app/data/cpns-2019.ts`, `cpns-2020.ts`, `cpns.ts` (2024), dan `cpns-2026.ts`. Setiap paket memakai 30 soal materi yang unik untuk tahun tersebut, ditambah pemilihan soal bersama yang berbeda untuk try out.
+
 ## Menambah kategori dan paket
 
 1. Tambahkan kategori atau paket beserta `packageIds` di `src/app/data/course-catalog.ts`.
 2. Tambahkan definisi materi (ringkasan, format materi, dan soal yang dipakai) di `src/app/data/courses.ts`.
-3. Tambahkan bank soal di `src/app/data/cpns.ts`, `toefl.ts`, `psikotest.ts`, `sma12.ts`, atau `simakui.ts`.
+3. Tambahkan bank soal di `src/app/data/cpns.ts`, `cpns-2019.ts`, `cpns-2020.ts`, `cpns-2026.ts`, `toefl.ts`, `psikotest.ts`, `sma12.ts`, atau `simakui.ts`.
 4. Daftarkan subject baru di peta `SUBJECTS` pada `src/app/data/courses.ts`.
 
 ## Validasi
